@@ -1,0 +1,446 @@
+.org-chart-report.org-chart-diagram {
+  --org-diagram-card-width: 178px;
+  --org-diagram-level-gap: 18px;
+  --org-diagram-sibling-gap: 24px;
+  --org-diagram-line: #b7ccc1;
+  padding: 0;
+  isolation: isolate;
+}
+
+.org-diagram-viewport {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: inherit;
+  scrollbar-color: #bdcfc2 transparent;
+  scrollbar-width: thin;
+}
+
+.org-diagram-viewport:focus-visible {
+  outline: 3px solid #9bcdab;
+  outline-offset: -4px;
+}
+
+.org-diagram-sheet {
+  width: max-content;
+  min-width: 100%;
+  padding: 30px 18px 34px;
+}
+
+.org-diagram-print-title {
+  display: none;
+}
+
+.org-chart-diagram .org-diagram-root,
+.org-chart-diagram .org-diagram-root ul {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.org-chart-diagram .org-diagram-root ul {
+  padding-top: var(--org-diagram-level-gap);
+}
+
+.org-chart-diagram .org-diagram-root li {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  min-width: 0;
+  margin: 0;
+  padding: var(--org-diagram-level-gap) calc(var(--org-diagram-sibling-gap) / 2) 0;
+  border: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.org-chart-diagram .org-diagram-root > li {
+  padding-top: 0;
+}
+
+.org-chart-diagram .org-diagram-root li:only-child {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* The upper halves join siblings; the card stem joins their shared parent. */
+.org-chart-diagram .org-diagram-root li::before,
+.org-chart-diagram .org-diagram-root li::after {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  width: 50%;
+  height: 0;
+  border: 0;
+  border-top: 1.5px solid var(--org-diagram-line);
+  content: '';
+}
+
+.org-chart-diagram .org-diagram-root li::before {
+  right: 50%;
+  left: auto;
+}
+
+.org-chart-diagram .org-diagram-root li::after {
+  right: auto;
+  left: 50%;
+}
+
+.org-chart-diagram .org-diagram-root li:first-child::before,
+.org-chart-diagram .org-diagram-root li:last-child::after,
+.org-chart-diagram .org-diagram-root > li::before,
+.org-chart-diagram .org-diagram-root > li::after {
+  display: none;
+}
+
+.org-chart-diagram .org-diagram-root ul::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--org-diagram-level-gap);
+  border-left: 1.5px solid var(--org-diagram-line);
+  content: '';
+}
+
+.org-diagram-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: var(--org-diagram-card-width);
+  min-height: 70px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 11px;
+  border: 1px solid #d9e5dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #294b3d;
+  box-shadow: 0 3px 9px #1a493c08, 0 1px 2px #1a493c06;
+}
+
+button.org-diagram-card {
+  cursor: pointer;
+  text-align: left;
+}
+
+button.org-diagram-card:hover {
+  filter: brightness(1.04);
+}
+
+button.org-diagram-card:focus-visible {
+  outline: 2px solid #176b57;
+  outline-offset: 3px;
+}
+
+.org-diagram-chevron {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.org-diagram-card[aria-expanded='true'] .org-diagram-chevron {
+  transform: rotate(180deg);
+}
+
+.org-diagram-card::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: var(--org-diagram-level-gap);
+  border-left: 1.5px solid var(--org-diagram-line);
+  content: '';
+}
+
+.org-chart-diagram .org-diagram-root > li > .org-diagram-card::before {
+  display: none;
+}
+
+.org-diagram-icon {
+  display: inline-flex;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dce9e0;
+  border-radius: 8px;
+  background: #eff6f1;
+  color: #448069;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.org-diagram-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.org-diagram-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.org-diagram-text > small {
+  margin-bottom: 4px;
+  color: #61796c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.org-diagram-text > strong {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: -.12px;
+  overflow-wrap: anywhere;
+}
+
+.org-diagram-detail {
+  margin-top: 4px;
+  color: #61796c;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card {
+  width: 222px;
+  min-height: 78px;
+  border-color: #176b57;
+  background: #176b57;
+  color: #fff;
+  box-shadow: 0 5px 14px #176b571a;
+}
+
+.org-chart-diagram li[data-level='company'] > .org-diagram-card {
+  width: 244px;
+  border-color: #134f42;
+  background: #134f42;
+}
+
+.org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card .org-diagram-icon {
+  border-color: #ffffff20;
+  background: #ffffff15;
+  color: #d9f49c;
+}
+
+.org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card .org-diagram-text > small {
+  color: #d9f49c;
+}
+
+.org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card .org-diagram-text > strong {
+  font-size: 14px;
+}
+
+.org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card .org-diagram-detail {
+  color: #c4ded0;
+}
+
+.org-chart-diagram li[data-level='team'] > .org-diagram-card {
+  border-color: #bad8c7;
+  background: #eaf4ee;
+}
+
+.org-chart-diagram li[data-level='team'] > .org-diagram-card .org-diagram-icon {
+  border-color: #cce1d3;
+  background: #f8fcf9;
+}
+
+.org-chart-diagram li[data-level='section'] > .org-diagram-card {
+  border-top: 3px solid #c8bce3;
+}
+
+.org-chart-diagram li[data-level='section'] > .org-diagram-card .org-diagram-icon {
+  border-color: #e7e1f2;
+  background: #f2eef9;
+  color: #8871b2;
+}
+
+.org-chart-diagram li[data-level='position'] > .org-diagram-card {
+  border-top: 3px solid #dec5ab;
+}
+
+.org-chart-diagram li[data-level='position'] > .org-diagram-card .org-diagram-icon {
+  border-color: #f0e3d6;
+  background: #fff4e9;
+  color: #b98454;
+}
+
+.org-chart-diagram li[data-level='employee'] > .org-diagram-card {
+  border-color: #cadfd1;
+}
+
+.org-chart-diagram li[data-level='employee'] > .org-diagram-card .org-diagram-icon {
+  border-radius: 50%;
+  background: #edf4e7;
+  color: #648a51;
+}
+
+@media screen {
+  .org-diagram-canvas {
+    width: max-content;
+    margin-inline: auto;
+    overflow: hidden;
+  }
+
+  .org-diagram-canvas > .org-diagram-sheet {
+    min-width: 0;
+    transform-origin: top left;
+  }
+
+  .org-diagram-sheet[data-media='print'] {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .org-chart-report.org-chart-diagram {
+    --org-diagram-level-gap: 16px;
+    --org-diagram-sibling-gap: 18px;
+  }
+
+  .org-diagram-sheet {
+    padding: 23px 10px 27px;
+  }
+}
+
+@media print {
+  @page organization-diagram {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body:has(.org-chart-report) .org-chart-report.org-chart-diagram {
+    --org-diagram-card-width: 160px;
+    --org-diagram-level-gap: 9px;
+    --org-diagram-sibling-gap: 18px;
+    --org-diagram-line: #9db8aa;
+    page: organization-diagram;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    background-image: none;
+    overflow: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .org-chart-diagram .org-diagram-viewport {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .org-chart-diagram .org-diagram-sheet {
+    display: block !important;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .org-chart-diagram .org-diagram-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .org-chart-diagram .org-diagram-canvas {
+    display: none !important;
+  }
+
+  .org-chart-diagram .org-diagram-print-title {
+    display: block !important;
+    margin: 0 0 4mm;
+    color: #172e29;
+    font-size: 16pt;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.35pt;
+    text-align: center;
+  }
+
+  .org-chart-diagram .org-diagram-print-title h2 {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .org-chart-diagram .org-diagram-print-title > span {
+    display: block;
+    margin-top: 2mm;
+    color: #6b8074;
+    font-size: 9pt;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .org-chart-diagram .org-diagram-root,
+  .org-chart-diagram .org-diagram-root ul {
+    overflow: visible;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .org-chart-diagram .org-diagram-card {
+    min-height: 50px;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    box-shadow: none;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .org-chart-diagram li:is([data-level='company'], [data-level='department']) > .org-diagram-card {
+    width: 210px;
+    min-height: 55px;
+    box-shadow: none;
+  }
+
+  .org-chart-diagram .org-diagram-text > strong {
+    font-size: 8.5pt;
+  }
+
+  .org-chart-diagram .org-diagram-text > small {
+    font-size: 6pt;
+  }
+
+  .org-chart-diagram .org-diagram-detail {
+    font-size: 7pt;
+  }
+
+  .org-chart-diagram .org-diagram-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+}

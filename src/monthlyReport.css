@@ -1,0 +1,59 @@
+@media print {
+  @page monthly-report {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body:has(.monthly-report-print) *:not(.monthly-report-print):not(.monthly-report-print *):not(:has(.monthly-report-print)),
+  .monthly-report-print button {
+    display: none !important;
+  }
+
+  html:has(.monthly-report-print),
+  body:has(.monthly-report-print),
+  body:has(.monthly-report-print) :has(.monthly-report-print),
+  .monthly-report-print {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .monthly-report-print {
+    page: monthly-report;
+    print-color-adjust: exact;
+  }
+
+  .monthly-report-print > section > h3 {
+    break-after: avoid;
+  }
+
+  .monthly-report-print .table-wrap {
+    overflow: visible;
+  }
+
+  .monthly-report-print .data-table {
+    table-layout: fixed;
+    white-space: normal;
+  }
+
+  .monthly-report-print .data-table tr {
+    break-inside: avoid;
+  }
+
+  .monthly-report-print .data-table th,
+  .monthly-report-print .data-table td {
+    padding: 1.5mm 2mm;
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+}
